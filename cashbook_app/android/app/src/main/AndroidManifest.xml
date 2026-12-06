@@ -1,0 +1,377 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <!-- Only for the Google Drive backup. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- To tell him when a night's backup failed. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- The theme is for screens that bring none of their own: the update
+         add-on's Install screen crashes without an AppCompat one. -->
+    <application
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- The home screen widgets (widgets/CashWidgets.kt). -->
+        <receiver
+            android:name=".widgets.AddButtonsWidget"
+            android:label="@string/widget_title_add_buttons"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_add_buttons"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.AddBarWidget"
+            android:label="@string/widget_title_add_bar"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_add_bar"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.AddRoundWidget"
+            android:label="@string/widget_title_add_round"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_add_round"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.BalanceWidget"
+            android:label="@string/widget_title_balance"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_balance"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.TotalsWidget"
+            android:label="@string/widget_title_totals"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_totals"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.TodayWidget"
+            android:label="@string/widget_title_today"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.LatestWidget"
+            android:label="@string/widget_title_latest"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_latest"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.AccountWidget"
+            android:label="@string/widget_title_account"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_account"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.AccountsWidget"
+            android:label="@string/widget_title_accounts"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_accounts"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.SummaryWidget"
+            android:label="@string/widget_title_summary"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_summary"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.SummaryButtonWidget"
+            android:label="@string/widget_title_summary_button"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_summary_button"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.MonthWidget"
+            android:label="@string/widget_title_month"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.WeekWidget"
+            android:label="@string/widget_title_week"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_week"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.DateWidget"
+            android:label="@string/widget_title_date"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_date"/>
+        </receiver>
+        <!-- "Which account?" for the one-account widget. The home screen app
+             starts it, so it has to be exported. -->
+        <activity
+            android:name=".widgets.AccountChooser"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".widgets.TransferButtonWidget"
+            android:label="@string/widget_title_transfer_button"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_transfer_button"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.UsualTransferWidget"
+            android:label="@string/widget_title_transfer"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_transfer"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.CashButtonWidget"
+            android:label="@string/widget_title_cash_button"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_cash_button"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.CashCountWidget"
+            android:label="@string/widget_title_cash"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_cash"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.SearchWidget"
+            android:label="@string/widget_title_search_bar"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_bar"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.NamesWidget"
+            android:label="@string/widget_title_names"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_names"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.BackupStatusWidget"
+            android:label="@string/widget_title_backup"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_backup"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.BackupBarWidget"
+            android:label="@string/widget_title_backup_bar"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_backup_bar"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.BinButtonWidget"
+            android:label="@string/widget_title_bin_button"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_bin_button"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.BinSoonWidget"
+            android:label="@string/widget_title_bin"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_bin"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.NextRepeatWidget"
+            android:label="@string/widget_title_next_repeat"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_repeat"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.RepeatsWidget"
+            android:label="@string/widget_title_repeats"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_repeats"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.PdfButtonWidget"
+            android:label="@string/widget_title_pdf_button"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pdf_button"/>
+        </receiver>
+        <receiver
+            android:name=".widgets.FilesWidget"
+            android:label="@string/widget_title_files"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_files"/>
+        </receiver>
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

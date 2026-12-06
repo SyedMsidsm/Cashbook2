@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo in one colour (logo-concepts/b-black.svg), for phones that tint
+     their icons. Without it Android makes its own, which loses the knot and
+     reads as a "K". Only the shape is used. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.208125" android:scaleY="0.208125"
+        android:translateX="27.36" android:translateY="26.5275">
+        <group>
+            <!-- Everything but the round gap that parts the knot from the flap.
+                 The circle runs the other way round, which makes it a hole. -->
+            <clip-path android:pathData="M0,0H256V256H0ZM136,100A28,28 0 1 0 136.1,100Z" />
+            <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+                android:pathData="M64,36H192A12,12 0 0 1 204,48V57L110,128L204,199V208A12,12 0 0 1 192,220H64A12,12 0 0 1 52,208V48A12,12 0 0 1 64,36ZM76,36V220H88V36Z" />
+            <path android:fillColor="#FFFFFFFF" android:pathData="M204,73V183L131,128Z" />
+        </group>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M136,106A22,22 0 1 1 135.9,106ZM136,119A9,9 0 1 1 135.9,119Z" />
+    </group>
+</vector>

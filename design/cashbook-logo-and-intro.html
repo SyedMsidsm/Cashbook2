@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash Book Logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--page:#EEEEEE;--ink:#16191A;--ink-2:#5E625F;--card:#FFFFFF;--blue:#2196F3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#101211;--ink:#EDEBE6;--ink-2:#A3A7A3;--card:#1A1D1B}}
+:root[data-theme="dark"]{--page:#101211;--ink:#EDEBE6;--ink-2:#A3A7A3;--card:#1A1D1B}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 16px 40px}
+h1{font-size:22px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
+.card{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.card small{color:var(--ink-2);font-size:13px}
+.icons{display:flex;gap:18px;align-items:flex-end}
+.icon{border-radius:24%;overflow:hidden;display:block;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.phone{width:300px;max-width:100%;aspect-ratio:9/19;border-radius:36px;border:8px solid #16191A;background:var(--blue);position:relative;overflow:hidden;cursor:pointer}
+.sp{position:absolute;inset:0;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.sp svg{width:150px;height:150px;overflow:visible}
+.sp .n1{font-size:17px;font-weight:600;opacity:.92}
+.sp .n2{font-size:30px;font-weight:800;margin-top:-10px}
+.play .book{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.play .cover{transform-origin:22px 60px;animation:open .45s .4s cubic-bezier(.5,0,.2,1) both}
+.play .pages{animation:fade .2s .55s both}
+.play .ln{stroke-dasharray:44;animation:draw .35s ease-out both}
+.play .ln.g{animation-delay:.85s}.play .ln.r{animation-delay:1.05s}
+.play .ribbon{animation:drop .3s .7s ease-out both}
+.play .n1{animation:up .4s 1.15s ease-out both}
+.play .n2{animation:up .4s 1.3s ease-out both}
+.lifted{animation:lift .5s cubic-bezier(.7,0,.25,1) forwards}
+.app{position:absolute;inset:0;background:#EEEEEE;display:grid;place-items:center;color:#16191A;font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.9)}}
+@keyframes open{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
+@keyframes drop{from{transform:translateY(-10px);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@keyframes lift{to{transform:translateY(-100%)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
+button{font:inherit;height:44px;padding:0 18px;border-radius:22px;border:0;background:#1976D2;color:#fff;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Abul Hasan's Cash Book</h1>
+
+<div class="row">
+  <div class="card">
+    <div class="icons">
+      <svg class="icon" width="120" height="120" viewBox="0 0 120 120" aria-label="App icon, large"><use href="#logo"/></svg>
+      <svg class="icon" width="64" height="64" viewBox="0 0 120 120" aria-label="App icon, home screen size"><use href="#logo"/></svg>
+      <svg class="icon" width="36" height="36" viewBox="0 0 120 120" aria-label="App icon, small"><use href="#logo"/></svg>
+    </div>
+    <small>App icon: a plain book on his app's blue. The green and red lines are income and expense.</small>
+  </div>
+
+  <div class="card">
+    <div class="phone" id="phone" title="Tap to skip">
+      <div class="app">Lock screen comes next</div>
+      <div class="sp" id="sp">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <g class="book">
+            <!-- open pages (seen once the cover swings away) -->
+            <g class="pages">
+              <rect x="22" y="26" width="76" height="68" rx="6" fill="#FFFFFF"/>
+              <line x1="60" y1="28" x2="60" y2="92" stroke="#BBDEFB" stroke-width="2"/>
+              <line class="ln g" x1="30" y1="48" x2="54" y2="48" stroke="#43A047" stroke-width="5" stroke-linecap="round"/>
+              <line class="ln g" x1="30" y1="60" x2="50" y2="60" stroke="#43A047" stroke-width="5" stroke-linecap="round"/>
+              <line class="ln r" x1="66" y1="48" x2="90" y2="48" stroke="#EF5350" stroke-width="5" stroke-linecap="round"/>
+              <line class="ln r" x1="66" y1="60" x2="86" y2="60" stroke="#EF5350" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- the cover, hinged at the spine -->
+            <g class="cover"><rect x="22" y="26" width="76" height="68" rx="6" fill="#FFFFFF"/><rect x="30" y="26" width="4" height="68" fill="#BBDEFB"/></g>
+            <path class="ribbon" d="M80 92 v14 l5 -4 l5 4 v-14z" fill="#FFC107"/>
+          </g>
+        </svg>
+        <div class="n1">Abul Hasan's</div>
+        <div class="n2">Cash Book</div>
+      </div>
+    </div>
+    <button id="replay">Replay intro</button>
+    <small>About 1.8 s. Tap the phone to skip.</small>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="logo">
+      <rect width="120" height="120" fill="#2196F3"/>
+      <rect x="22" y="28" width="76" height="62" rx="6" fill="#FFFFFF"/>
+      <line x1="60" y1="30" x2="60" y2="88" stroke="#BBDEFB" stroke-width="2.5"/>
+      <line x1="31" y1="48" x2="53" y2="48" stroke="#43A047" stroke-width="6" stroke-linecap="round"/>
+      <line x1="31" y1="62" x2="49" y2="62" stroke="#43A047" stroke-width="6" stroke-linecap="round"/>
+      <line x1="67" y1="48" x2="89" y2="48" stroke="#EF5350" stroke-width="6" stroke-linecap="round"/>
+      <line x1="67" y1="62" x2="85" y2="62" stroke="#EF5350" stroke-width="6" stroke-linecap="round"/>
+      <path d="M80 88 v16 l5 -4 l5 4 v-16z" fill="#FFC107"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+const sp=document.getElementById('sp');let t1,t2;
+function play(){clearTimeout(t1);clearTimeout(t2);sp.hidden=false;sp.classList.remove('play','lifted');void sp.offsetWidth;sp.classList.add('play');t1=setTimeout(leave,2300)}
+function leave(){clearTimeout(t1);sp.classList.add('lifted');t2=setTimeout(()=>{sp.hidden=true},520)}
+document.getElementById('phone').addEventListener('click',()=>{if(!sp.hidden)leave()});
+document.getElementById('replay').addEventListener('click',play);
+play();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo (logo-concepts/b-blue-icon.svg): the bahi, a ledger closed with
+     its flap, on the app's blue. Drawn on the draft's 256 square and scaled
+     into the safe middle of Android's 108dp icon. lib/features/intro has the
+     same shapes. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.208125" android:scaleY="0.208125"
+        android:translateX="27.36" android:translateY="26.5275">
+        <path android:fillColor="#FFF3DC" android:fillType="evenOdd"
+            android:pathData="M64,36H192A12,12 0 0 1 204,48V57L110,128L204,199V208A12,12 0 0 1 192,220H64A12,12 0 0 1 52,208V48A12,12 0 0 1 64,36ZM76,36V220H88V36Z" />
+        <path android:fillColor="#F2B01E" android:pathData="M204,73V183L131,128Z" />
+        <!-- The blue gap round the knot, the knot, and its eye. -->
+        <path android:fillColor="@color/cash_blue"
+            android:pathData="M136,100A28,28 0 1 1 135.9,100Z" />
+        <path android:fillColor="#F2B01E"
+            android:pathData="M136,106A22,22 0 1 1 135.9,106Z" />
+        <path android:fillColor="@color/cash_blue"
+            android:pathData="M136,119A9,9 0 1 1 135.9,119Z" />
+    </group>
+</vector>

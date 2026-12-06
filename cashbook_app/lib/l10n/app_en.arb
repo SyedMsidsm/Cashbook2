@@ -1,0 +1,551 @@
+{
+  "appName": "Abul Hassan's Cash Book",
+  "pinMake": "Make a 4-digit PIN",
+  "pinAgain": "Type the PIN again",
+  "pinNoMatch": "The two PINs don't match. Try again.",
+  "pinEnter": "Enter your PIN",
+  "pinWrong": "Wrong PIN. Try again.",
+  "pinForgot": "Forgot PIN?",
+  "fpUse": "Use fingerprint",
+  "fpReasonOpen": "Touch the fingerprint sensor to open your cash book",
+  "fpReasonForgot": "Touch the fingerprint sensor to make a new PIN",
+  "fpNone": "Add a fingerprint in the phone's settings first, then tap Forgot PIN? again.",
+  "deleteKey": "Delete the last number",
+  "noEntries": "No entries in this period",
+  "openError": "The cash book could not be opened. Close the app and open it again.",
+  "accounts": "Accounts",
+  "repeat": "Repeat",
+  "repeatNever": "Never",
+  "repeatDay": "Every day",
+  "repeatWeek": "Every week",
+  "repeatMonth": "Every month",
+  "repeatOnDay": "On day",
+  "repeatShortMonths": "A shorter month uses its last day.",
+  "repeatEntries": "Repeat entries",
+  "noRepeats": "No repeat entries yet. Choose Repeat when you add an entry.",
+  "repeatsHelp": "A due entry is added when you open the app, dated the day it was due.",
+  "repeatPaused": "Paused",
+  "repeatPause": "Pause",
+  "repeatResume": "Start again",
+  "editRepeat": "Edit repeat",
+  "repeatMark": "Repeat entry",
+  "edit": "Edit",
+  "repeatMonthOn": "Every month on day {day}",
+  "@repeatMonthOn": {"placeholders": {"day": {"type": "int"}}},
+  "repeatNext": "Next: {date}",
+  "@repeatNext": {"placeholders": {"date": {"type": "String"}}},
+  "deleteRepeatAsk": "Delete the repeat “{words}”? Entries it already made stay.",
+  "@deleteRepeatAsk": {"placeholders": {"words": {"type": "String"}}},
+  "savedRepeats": "{saved}. Repeats next on {date}.",
+  "@savedRepeats": {"placeholders": {"saved": {"type": "String"}, "date": {"type": "String"}}},
+  "newAccount": "New account",
+  "renameAccount": "Rename account",
+  "accountName": "Account name",
+  "rename": "Rename",
+  "delete": "Delete",
+  "keep": "Keep",
+  "cancel": "Cancel",
+  "save": "Save",
+  "deleteAccountAsk": "{count, plural, =0{Delete {name}? It has no entries.} =1{Delete {name}? Its 1 entry goes to Deleted Transactions for 30 days.} other{Delete {name}? Its {count} entries go to Deleted Transactions for 30 days.}}",
+  "@deleteAccountAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodAll": "All",
+  "periodDaily": "Daily",
+  "periodWeekly": "Weekly",
+  "periodMonthly": "Monthly",
+  "periodYearly": "Yearly",
+  "allEntries": "All entries",
+  "today": "Today",
+  "earlier": "Earlier",
+  "later": "Later",
+  "columnDate": "Date",
+  "income": "Income",
+  "expense": "Expense",
+  "totalIncome": "Total Income",
+  "totalExpense": "Total Expense",
+  "balance": "Balance",
+  "searchEntries": "Search entries",
+  "forgetSearch": "Remove this old search",
+  "noMatch": "No entries match",
+  "amountFirst": "Enter an amount first",
+  "amountWrong": "Check the amount",
+  "saveError": "It could not be saved. Try again.",
+  "savedIncome": "{amount} saved as income",
+  "@savedIncome": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savedExpense": "{amount} saved as an expense",
+  "@savedExpense": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEntry": "Delete this entry",
+  "deleteEntryAsk": "Delete {details} ({amount})? It goes to Deleted Transactions for 30 days.",
+  "@deleteEntryAsk": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "entryDeleted": "Entry deleted",
+  "notes": "Notes",
+  "speakNotes": "Speak the notes",
+  "noVoice": "This phone has no voice typing",
+  "descriptionCategory": "Description / Category",
+  "addBills": "Add Bills",
+  "addItems": "Add Items",
+  "itemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noPhoto": "The photo could not be added",
+  "billNumber": "Bill {number}",
+  "@billNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteBill": "Delete this bill",
+  "deleteBillAsk": "Delete this bill photo?",
+  "items": "Items",
+  "item": "Item",
+  "addLine": "Add a line",
+  "deleteLine": "Delete this line",
+  "deleteLineAsk": "Delete the line {name}?",
+  "@deleteLineAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsTotalIs": "Total {amount}",
+  "@itemsTotalIs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "useTotal": "Use the total",
+  "calculator": "Calculator",
+  "typeSum": "Type a sum",
+  "sumHelp": "Type numbers with + − × ÷",
+  "useAmount": "Use this amount",
+  "dayBefore": "Day before",
+  "dayAfter": "Next day",
+  "pickDate": "Pick a date",
+  "saveExit": "Save and exit",
+  "saveContinue": "Save and continue",
+  "deleteError": "It could not be deleted. Try again.",
+  "takePhoto": "Take a photo",
+  "fromPhotos": "From the phone's photos",
+  "leaveAsk": "Leave without saving? What you typed will be lost.",
+  "keepEditing": "Keep editing",
+  "leave": "Leave",
+  "pdfExport": "PDF export",
+  "excelExport": "Export to Excel",
+  "thisPeriod": "This period",
+  "pickDates": "Pick dates",
+  "nothingToExport": "No entries in these dates",
+  "makingFile": "Making the file…",
+  "exportError": "The file could not be made. Try again.",
+  "importTitle": "Import old entries",
+  "stepFile": "File",
+  "stepColumns": "Columns",
+  "stepCheck": "Check",
+  "stepDone": "Done",
+  "stepOf": "Step {number} of 4: {name}",
+  "@stepOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importInto": "Import into",
+  "importHelp": "Choose an Excel (.xlsx) or CSV file with the old entries, for example one saved from the old app. Nothing is added until you tap Import.",
+  "chooseFile": "Choose file",
+  "fileEmpty": "This file has nothing in it",
+  "fileOldFormat": "This is an old .xls file, or it has a password. Save it as .xlsx or CSV, then choose it again.",
+  "fileTooBig": "This file is too big",
+  "fileUnreadable": "This file could not be read. Choose an Excel (.xlsx) or CSV file.",
+  "next": "Next",
+  "matchHelp": "Check what each column is. Change any that is wrong.",
+  "sheet": "Sheet",
+  "columnNumber": "Column {number}",
+  "@columnNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "forExample": "for example {value}",
+  "@forExample": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldTime": "Time",
+  "fieldType": "Income or Expense",
+  "fieldAmount": "Amount",
+  "fieldSkip": "Leave out",
+  "needDateAmount": "Choose the Date column and an amount column.",
+  "rowReady": "Ready",
+  "rowNeedsLook": "Need a look",
+  "rowDuplicate": "Already here",
+  "checkHelp": "Only Ready lines are imported. For lines that need a look, correct the file and import it again: what is already here is skipped.",
+  "rowNumber": "Row {number}",
+  "@rowNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "problemDate": "the date cannot be read",
+  "problemAmount": "the amount cannot be read",
+  "problemType": "income or expense is not clear",
+  "importCount": "{count, plural, =0{Nothing to import} =1{Import 1 entry} other{Import {count} entries}}",
+  "@importCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importedCount": "{count, plural, =1{1 entry imported} other{{count} entries imported}}",
+  "@importedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leftOut": "{count, plural, =1{1 line needs a look and was left out.} other{{count} lines need a look and were left out.}}",
+  "@leftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "done": "Done",
+  "settings": "Settings",
+  "theme": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themePhone": "Same as phone",
+  "textSize": "Text size",
+  "sizeSmall": "Small",
+  "sizeMedium": "Medium",
+  "sizeLarge": "Large",
+  "sizeExtraLarge": "Extra large",
+  "lockAfter": "Lock again after being away",
+  "minutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "neverBackedUp": "Not backed up yet",
+  "lastBackup": "Last backup: {when}",
+  "backUpNow": "Back up now",
+  "backupSaved": "Backup saved",
+  "backupFailed": "The backup could not be saved. Try again.",
+  "restoreAsk": "Replace everything in this app with the backup made on {when}? It has {accounts, plural, =1{1 account} other{{accounts} accounts}} and {entries, plural, =1{1 entry} other{{entries} entries}}. What is in the app now will be gone.",
+  "replace": "Replace",
+  "restored": "Backup restored",
+  "notABackup": "This file is not a Cash Book backup, or it is damaged",
+  "restoreFailed": "The backup could not be restored. Nothing was changed.",
+  "@lastBackup": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@restoreAsk": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "accounts": {
+        "type": "int"
+      },
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
+  "driveBackup": "Google Drive backup",
+  "driveHelp": "Every night, around 2, if anything has changed, your cash book as you last left it is saved to your own Google Drive. The last 30 backups are kept. The app uses the internet only for this and to look for new versions of the app.",
+  "driveNone": "No Google account connected",
+  "driveConnected": "Connected: {account}",
+  "googleAccount": "Google account",
+  "driveConnect": "Connect Google account",
+  "driveSaved": "Backed up to Google Drive",
+  "driveRestore": "Restore from Drive",
+  "changeAccount": "Change account",
+  "batteryHelp": "A Samsung phone may stop the app at night. Open the battery settings and remove the limit for Cash Book.",
+  "batterySettings": "Open battery settings",
+  "driveNoInternet": "No internet. Try again when there is a connection.",
+  "driveSignIn": "Google did not give permission. Connect the account again.",
+  "driveRefused": "Google Drive did not accept it. Is the Drive full?",
+  "driveNotFound": "That backup is no longer in Drive.",
+  "driveError": "Google Drive had a problem. Try again later.",
+  "driveEmpty": "There is no backup in Drive yet",
+  "tryAgain": "Try again",
+  "fileBackup": "Copy as a file",
+  "fileBackupHelp": "Save a backup file on this phone, or restore from one. This needs no account.",
+  "neverSaved": "No copy saved yet",
+  "lastSaved": "Last copy: {when}",
+  "saveACopy": "Save a copy",
+  "restoreFile": "Restore from a file",
+  "@driveConnected": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastSaved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "selectEntries": "Select entries",
+  "stopSelecting": "Stop selecting",
+  "selectedCount": "{count} selected",
+  "selectAll": "Select all",
+  "selectNone": "Select none",
+  "deleteEntriesAsk": "Delete {count, plural, =1{1 entry? It goes} other{{count} entries? They go}} to Deleted Transactions for 30 days.",
+  "entriesDeleted": "{count, plural, =1{1 entry deleted} other{{count} entries deleted}}",
+  "widgetAmounts": "Amounts on home screen widgets",
+  "widgetAmountsHide": "Hide",
+  "widgetAmountsShow": "Show",
+  "introSetting": "Logo animation when the app opens",
+  "introPlay": "Play it",
+  "introSkip": "Skip it",
+  "widgetAmountsNote": "Anyone who sees the home screen can read what is shown there, without the PIN. Names are shown even when amounts are hidden.",
+  "addWidgets": "Add widgets to the home screen",
+  "addWidgetsNote": "Pick a widget, then the phone asks where to put it.",
+  "addWidget": "Add",
+  "addWidgetAsked": "Say yes on the phone's own box to place it.",
+  "addWidgetNo": "This phone's home screen cannot add it from here. Press and hold an empty place on the home screen, tap Widgets, and look for Cash Book.",
+  "notices": "Notifications",
+  "noticesNote": "None of them shows an amount. On the lock screen each one only says: Unlock to see this.",
+  "noticeTest": "Send a test notification",
+  "noticeTestTitle": "Test notification",
+  "noticeTestText": "If you hear and feel this, notifications are working.",
+  "noticeReminderAt": "Remind me at",
+  "noticeCashAt": "Cash reminder at",
+  "notice1": "Backup failed at night",
+  "notice2": "No backup for 3 days",
+  "notice3": "Backup done (quiet)",
+  "notice4": "Daily reminder to write entries",
+  "notice5": "Repeat entry added",
+  "notice6": "Repeat entry due tomorrow",
+  "notice7": "New version ready",
+  "notice8": "Entries will be erased soon",
+  "notice9": "PDF or Excel ready",
+  "notice10": "Import finished",
+  "notice11": "Month is over",
+  "notice12": "Count your cash",
+  "notice13": "Account went below zero",
+  "backupWhere": "Where to back up",
+  "backupDrive": "Google Drive",
+  "backupPhone": "This phone",
+  "backupBoth": "Both",
+  "backupPhoneWarn": "If the phone is lost, this backup is lost too.",
+  "phoneFolderTitle": "Backup in a folder on this phone",
+  "phoneFolderHelp": "Every night a copy is saved in the folder you choose. The last 7 nights are kept.",
+  "phoneFolderNone": "No folder chosen yet.",
+  "phoneFolderChoose": "Choose a folder",
+  "phoneFolderChange": "Choose another folder",
+  "phoneFolderSaved": "Saved on this phone.",
+  "phoneFolderBackUp": "Back up now to this folder",
+  "phoneFolderRestore": "Restore from this folder",
+  "phoneFolderEmpty": "There are no backups in this folder yet.",
+  "phoneFolderProblem": "The folder did not accept the backup. Choose it again.",
+  "aboutTitle": "About",
+  "aboutMadeBy": "Made by Syed Musid, for Abul Hassan.",
+  "aboutFree": "Free, with no ads and no sign-up.",
+  "aboutData": "Your cash book stays on this phone and in your own backups.",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {"placeholders": {"version": {"type": "String"}}},
+  "voiceTyping": "Voice typing language",
+  "voiceEnglish": "English",
+  "voiceUrdu": "Urdu (اردو)",
+  "pinWait": "Too many wrong tries. Wait {seconds, plural, =1{1 second} other{{seconds} seconds}}.",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@deleteEntriesAsk": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@entriesDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@pinWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "transferOtherToo": "For a transfer, its entry in the other account is deleted too.",
+  "menu": "Menu",
+  "transactionNames": "Transaction names",
+  "transactionNamesHelp": "These names are suggested while you type an entry.",
+  "newName": "New name",
+  "renameName": "Rename",
+  "nameLabel": "Name",
+  "nameTaken": "That name is already in this list",
+  "deleteNameAsk": "Delete the name {name}? It will not be suggested any more. Entries that use it stay as they are.",
+  "@deleteNameAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAndRestore": "Backup and Restore",
+  "accountSummary": "Account Summary",
+  "calendar": "Calendar",
+  "summaryHelp": "Tap an account to open it.",
+  "transfer": "Transfer",
+  "transferFrom": "From",
+  "transferTo": "To",
+  "transferAmount": "Amount",
+  "chooseAccount": "Choose the other account first",
+  "needTwoAccounts": "A transfer needs two accounts. Add another one in Accounts.",
+  "transferToWords": "Transfer to {account}",
+  "@transferToWords": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "transferFromWords": "Transfer from {account}",
+  "@transferFromWords": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "transferSaved": "{amount} transferred",
+  "@transferSaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeTransferAsk": "This changes the entries in both accounts. Save the changes?",
+  "deleteTransfer": "Delete this transfer",
+  "deleteTransferAsk": "Delete this transfer of {amount}? The entries in both accounts go to Deleted Transactions for 30 days.",
+  "@deleteTransferAsk": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "transferDeleted": "Transfer deleted",
+  "cashCalculator": "Cash Calculator",
+  "noteCount": "How many of ₹{value}",
+  "@noteCount": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "grandTotal": "Grand total",
+  "clear": "Clear",
+  "clearCountsAsk": "Empty all the counts?",
+  "useAsIncome": "Use as Income",
+  "useAsExpense": "Use as Expense",
+  "deletedTransactions": "Deleted Transactions",
+  "binHelp": "Deleted entries are erased after 30 days. They are not counted in any total.",
+  "binEmpty": "Nothing has been deleted",
+  "restore": "Restore",
+  "deleteForever": "Delete forever",
+  "deleteForeverAsk": "Delete {amount} forever? It cannot be brought back.",
+  "@deleteForeverAsk": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTransferForeverAsk": "Delete this transfer of {amount} forever? Both entries go, and cannot be brought back.",
+  "@deleteTransferForeverAsk": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyBin": "Empty bin",
+  "emptyBinAsk": "Delete everything here forever? It cannot be brought back.",
+  "entryRestored": "Restored",
+  "binAccount": "Account: {account}",
+  "@binAccount": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  }
+}

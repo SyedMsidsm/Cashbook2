@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen widgets. -->
+<resources>
+    <color name="widget_card">#FFFFFF</color>
+    <color name="widget_ink">#14181D</color>
+    <color name="widget_soft">#48515C</color>
+    <color name="widget_in">#1B5E20</color>
+    <color name="widget_out">#B71C1C</color>
+    <color name="widget_line">#E3E7EC</color>
+</resources>
