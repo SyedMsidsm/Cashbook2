@@ -444,3 +444,6 @@ Version 15 is on the Samsung (widgets, Repeat entries, notifications, test butto
 
 ### Moved to its own folder (6 Dec 2026)
 Cash Book now lives in `Desktop\CashBook` with its own git history (no remote yet). Copied from the Ali Education repo; the original `cashbook_app/` and the two CASHBOOK files there are left as they were until the user says to remove them. `key.properties` and `google-services.json` were copied but are not in git. Checked here: analyze (the 2 old notices) and 280 tests pass. Not checked: a release build from this folder.
+
+### Old folder deleted (6 Dec 2026)
+A release build made here (1.0.0+18) has the same size, signer (SHA-256 starts f438343c) and Android code as the version 18 sent from the old folder; the Dart code file differs only in embedded paths. 280 app tests and 46 Android tests pass here. The old `AliEducation\cashbook_app` (4.9 GB of leftovers) and `design\cashbook` were then deleted. Not checked: this build on a phone.
