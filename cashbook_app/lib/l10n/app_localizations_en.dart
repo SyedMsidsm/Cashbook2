@@ -239,6 +239,14 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String get search => 'Search';
+
+  @override
+  String savedInAccount(String saved, String account) {
+    return '$saved, in $account';
+  }
+
+  @override
   String get deleteEntry => 'Delete this entry';
 
   @override

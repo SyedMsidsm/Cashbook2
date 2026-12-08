@@ -235,6 +235,14 @@ class AppL10nUr extends AppL10n {
   }
 
   @override
+  String get search => 'تلاش';
+
+  @override
+  String savedInAccount(String saved, String account) {
+    return '$saved، $account میں';
+  }
+
+  @override
   String get deleteEntry => 'یہ اندراج حذف کریں';
 
   @override

@@ -46,6 +46,8 @@
   "saveError": "محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
   "savedIncome": "{amount} آمدنی میں محفوظ ہو گیا",
   "savedExpense": "{amount} خرچ میں محفوظ ہو گیا",
+  "search": "تلاش",
+  "savedInAccount": "{saved}، {account} میں",
   "deleteEntry": "یہ اندراج حذف کریں",
   "deleteEntryAsk": "کیا {details} ({amount}) مٹا دیں؟ کل رقم اور بیلنس دوبارہ حساب ہوں گے۔",
   "entryDeleted": "اندراج مٹا دیا گیا",

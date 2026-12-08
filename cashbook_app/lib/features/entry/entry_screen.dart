@@ -6,6 +6,7 @@ import '../../core/app_theme.dart';
 import '../../core/money.dart';
 import '../../core/phone_tools.dart';
 import '../../core/text_direction.dart';
+import '../../data/accounts.dart';
 import '../../data/bin.dart';
 import '../../data/entries.dart';
 import '../../data/repeats.dart';
@@ -13,6 +14,7 @@ import '../../l10n/app_localizations.dart';
 import '../repeats/repeat_picker.dart';
 import '../shared/bottom_bar.dart';
 import '../shared/confirm_delete.dart';
+import 'account_picker.dart';
 import 'bill_strip.dart';
 import 'calculator_sheet.dart';
 import 'items_sheet.dart';
@@ -82,8 +84,17 @@ class _EntryScreenState extends State<EntryScreen> {
   int? _monthDay;
   final _amountFocus = FocusNode();
   final _descriptionFocus = FocusNode();
+  final _notesFocus = FocusNode();
 
   List<String> _suggestions = const [];
+
+  /// Notes he wrote before, offered while he types a note.
+  List<String> _noteHints = const [];
+
+  /// The account the new entry goes into: the one on screen unless he picks
+  /// another here.
+  late int _account = widget.account;
+  List<Account> _accounts = const [];
   List<Item> _items = const [];
   List<Item> _savedItems = const [];
   List<Bill> _bills = const [];
@@ -104,6 +115,12 @@ class _EntryScreenState extends State<EntryScreen> {
     super.initState();
     _load();
     _loadSuggestions();
+    _loadNoteHints();
+  }
+
+  Future<void> _loadNoteHints() async {
+    final found = await noteSuggestions(widget.db);
+    if (mounted) setState(() => _noteHints = found);
   }
 
   Future<void> _load() async {
@@ -111,8 +128,10 @@ class _EntryScreenState extends State<EntryScreen> {
     final extras = widget.entry == null
         ? null
         : await entryExtras(widget.db, widget.entry!.id);
+    final accounts = await listAccounts(widget.db);
     if (!mounted) return;
     setState(() {
+      _accounts = accounts;
       _store = store;
       _items = _savedItems = extras?.items ?? const [];
       _savedPhotos = extras?.photos ?? const [];
@@ -134,6 +153,7 @@ class _EntryScreenState extends State<EntryScreen> {
     _description.dispose();
     _amountFocus.dispose();
     _descriptionFocus.dispose();
+    _notesFocus.dispose();
     super.dispose();
   }
 
@@ -148,8 +168,9 @@ class _EntryScreenState extends State<EntryScreen> {
         !listEquals([for (final b in _bills) b.name], _savedPhotos)) {
       return true;
     }
-    // On a new entry the type or date alone is nothing typed.
-    return e != null && (_income != e.income || _at != e.at);
+    // On a new entry the type, date or account alone is nothing typed.
+    return e != null &&
+        (_income != e.income || _at != e.at || _account != widget.account);
   }
 
   /// Back, and the arrow on the top bar.
@@ -201,7 +222,7 @@ class _EntryScreenState extends State<EntryScreen> {
         widget.db,
         repeat: _repeat,
         id: widget.entry?.id,
-        account: widget.account,
+        account: _account,
         income: _income,
         paise: paise,
         at: _at,
@@ -225,7 +246,12 @@ class _EntryScreenState extends State<EntryScreen> {
     _savedItems = _items;
     if (!mounted) return;
     final money = formatRupees(paise);
-    final saved = _income ? t.savedIncome(money) : t.savedExpense(money);
+    var saved = _income ? t.savedIncome(money) : t.savedExpense(money);
+    if (_account != widget.account) {
+      // It is not in the list on screen: say where it went.
+      final name = _accounts.where((a) => a.id == _account).firstOrNull?.name;
+      if (name != null) saved = t.savedInAccount(saved, name);
+    }
     final repeat = _repeat;
     _say(
       repeat == null
@@ -251,6 +277,7 @@ class _EntryScreenState extends State<EntryScreen> {
       });
       _amountFocus.requestFocus();
       _loadSuggestions();
+      _loadNoteHints();
     } else {
       Navigator.pop(context);
     }
@@ -417,26 +444,12 @@ class _EntryScreenState extends State<EntryScreen> {
                         onChanged: (at) => setState(() => _at = at),
                       ),
                       _amountBox(t),
-                      FollowsTyping(
-                        controller: _notes,
-                        builder: (direction) => TextField(
-                          key: const Key('notes'),
-                          controller: _notes,
-                          textDirection: direction,
-                          textCapitalization: TextCapitalization.sentences,
-                          minLines: 1,
-                          maxLines: 4,
-                          decoration: _box(
-                            t.notes,
-                            IconButton(
-                              tooltip: t.speakNotes,
-                              icon: const Icon(Icons.mic_none),
-                              onPressed: _speak,
-                            ),
-                          ),
-                        ),
-                      ),
+                      _notesBox(t),
                       _descriptionBox(t),
+                      // Only when there is a choice. A transfer's halves stay
+                      // where they are.
+                      if (_accounts.length > 1 && widget.entry?.transfer == null)
+                        _accountBox(t),
                       // A saved entry's repeat is changed in Repeat entries.
                       if (widget.entry == null)
                         RepeatPicker(
@@ -554,6 +567,90 @@ class _EntryScreenState extends State<EntryScreen> {
       ).copyWith(floatingLabelStyle: TextStyle(color: color)),
     );
   }
+
+  /// The account the entry goes into; tapping it opens the list.
+  Widget _accountBox(AppL10n t) {
+    final name = _accounts.where((a) => a.id == _account).firstOrNull?.name;
+    return InkWell(
+      key: const Key('account'),
+      borderRadius: BorderRadius.circular(8),
+      onTap: _pickAccount,
+      child: InputDecorator(
+        decoration: _box(t.accounts, const Icon(Icons.arrow_drop_down)),
+        child: UserText(name ?? '', style: const TextStyle(fontSize: 17)),
+      ),
+    );
+  }
+
+  Future<void> _pickAccount() async {
+    final id = await showDialog<int>(
+      context: context,
+      builder: (_) => AccountPicker(accounts: _accounts),
+    );
+    if (id != null && mounted) setState(() => _account = id);
+  }
+
+  /// The notes, with the notes he wrote before offered as he types.
+  Widget _notesBox(AppL10n t) => LayoutBuilder(
+    builder: (context, box) => RawAutocomplete<String>(
+      textEditingController: _notes,
+      focusNode: _notesFocus,
+      // Upwards: downwards the list would lie over the Save buttons.
+      optionsViewOpenDirection: OptionsViewOpenDirection.up,
+      optionsBuilder: (value) {
+        final typed = value.text.trim().toLowerCase();
+        if (typed.isEmpty) return const [];
+        return _noteHints
+            .where((n) {
+              final low = n.toLowerCase();
+              return low.contains(typed) && low != typed;
+            })
+            .take(8);
+      },
+      fieldViewBuilder: (context, controller, focus, onSubmitted) =>
+          FollowsTyping(
+            controller: controller,
+            builder: (direction) => TextField(
+              key: const Key('notes'),
+              controller: controller,
+              focusNode: focus,
+              textDirection: direction,
+              onTapOutside: (_) => focus.unfocus(),
+              textCapitalization: TextCapitalization.sentences,
+              minLines: 1,
+              maxLines: 4,
+              decoration: _box(
+                t.notes,
+                IconButton(
+                  tooltip: t.speakNotes,
+                  icon: const Icon(Icons.mic_none),
+                  onPressed: _speak,
+                ),
+              ),
+            ),
+          ),
+      optionsViewBuilder: (context, onSelected, options) => Align(
+        alignment: AlignmentDirectional.bottomStart,
+        child: Material(
+          elevation: 4,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: box.maxWidth, maxHeight: 220),
+            child: ListView(
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              children: [
+                for (final option in options)
+                  ListTile(
+                    title: UserText(option),
+                    onTap: () => onSelected(option),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 
   Widget _descriptionBox(AppL10n t) => LayoutBuilder(
     builder: (context, box) => RawAutocomplete<String>(

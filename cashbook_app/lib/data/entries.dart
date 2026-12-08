@@ -242,3 +242,13 @@ Future<int> saveEntry(
 Future<List<String>> descriptionSuggestions(Database db, bool income) async => [
   for (final c in await listCategories(db, income)) c.name,
 ];
+
+/// What the notes box offers: notes he wrote before, the newest first, each
+/// once.
+Future<List<String>> noteSuggestions(Database db) async => [
+  for (final r in await db.rawQuery(
+    "SELECT notes FROM entries WHERE notes <> '' AND deleted_at IS NULL "
+    'GROUP BY notes ORDER BY MAX(id) DESC LIMIT 100',
+  ))
+    r['notes']! as String,
+];

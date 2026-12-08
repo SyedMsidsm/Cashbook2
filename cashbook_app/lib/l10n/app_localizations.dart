@@ -499,6 +499,18 @@ abstract class AppL10n {
   /// **'{amount} saved as an expense'**
   String savedExpense(String amount);
 
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @savedInAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved}, in {account}'**
+  String savedInAccount(String saved, String account);
+
   /// No description provided for @deleteEntry.
   ///
   /// In en, this message translates to:

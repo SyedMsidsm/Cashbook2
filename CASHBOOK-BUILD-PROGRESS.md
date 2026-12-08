@@ -447,3 +447,10 @@ Cash Book now lives in `Desktop\CashBook` with its own git history (no remote ye
 
 ### Old folder deleted (6 Dec 2026)
 A release build made here (1.0.0+18) has the same size, signer (SHA-256 starts f438343c) and Android code as the version 18 sent from the old folder; the Dart code file differs only in embedded paths. 280 app tests and 46 Android tests pass here. The old `AliEducation\cashbook_app` (4.9 GB of leftovers) and `design\cashbook` were then deleted. Not checked: this build on a phone.
+
+### Old notes and choosing the account (version 19, 8 Dec 2026)
+The brother asked for two things. **Notes:** while typing a note, notes written before that hold the typed letters are offered above the box (newest first, each once, up to 8, nothing before he types; deleted entries' notes are not offered). **Account:** a new entry has an Account box at the top (only when there is more than one account); it starts at the account on screen, Save and continue keeps the choice, and the message says "..., in Shop" when it went to another account. Changing an old entry has no account box (not asked). 290 tests pass (10 new, `test/entry_choices_test.dart`); analyze shows the 2 old notices. **Sent to syedmusidsm@gmail.com only** on 8 Dec 2026 (the user said send it to them first); not yet seen on a phone, the brother does not have it. Urdu words (کھاتہ, "{saved}، {account} میں") are mine.
+
+### Account list like the video (version 20, 8 Dec 2026)
+The user sent a video (a different cash book app) to show what the brother meant: an **Accounts** box under Description / Category; tapping it opens a list with a search box and Cancel. Done the same (`account_picker.dart`), replacing the drop-down. It also shows when **changing** an old entry (moves it to the other account; leaving after only that counts as a change); a transfer's halves have no box. 292 tests pass. **Sent to syedmusidsm@gmail.com only**, 8 Dec 2026; not seen on a phone.
+**Version 20 also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026**, on the user's yes.

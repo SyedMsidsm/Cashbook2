@@ -94,6 +94,18 @@
       }
     }
   },
+  "search": "Search",
+  "savedInAccount": "{saved}, in {account}",
+  "@savedInAccount": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
   "deleteEntry": "Delete this entry",
   "deleteEntryAsk": "Delete {details} ({amount})? It goes to Deleted Transactions for 30 days.",
   "@deleteEntryAsk": {
