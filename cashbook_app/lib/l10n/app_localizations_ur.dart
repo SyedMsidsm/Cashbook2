@@ -1005,6 +1005,21 @@ class AppL10nUr extends AppL10n {
   String get moveGroup => 'دبائے رکھیں اور کھینچ کر ہلائیں';
 
   @override
+  String get pinAccount => 'پن کریں';
+
+  @override
+  String get unpinAccount => 'پن ہٹائیں';
+
+  @override
+  String get accountColor => 'رنگ';
+
+  @override
+  String get accountIcon => 'نشان';
+
+  @override
+  String get lookNone => 'کوئی نہیں';
+
+  @override
   String get summaryHelp => 'Tap an account to open it.';
 
   @override

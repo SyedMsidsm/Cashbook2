@@ -69,7 +69,7 @@ Future<Database> openCashDb({DatabaseFactory? factory, String? path}) async {
   return f.openDatabase(
     path ?? '${await f.getDatabasesPath()}/cashbook.db',
     options: OpenDatabaseOptions(
-      version: 4,
+      version: 5,
       // Without this, deleting an account would leave its entries behind.
       onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: (db, version) async {
@@ -77,11 +77,13 @@ Future<Database> openCashDb({DatabaseFactory? factory, String? path}) async {
         await _toVersion2(db);
         await _toVersion3(db);
         await _toVersion4(db);
+        await _toVersion5(db);
       },
       onUpgrade: (db, from, to) async {
         if (from < 2) await _toVersion2(db);
         if (from < 3) await _toVersion3(db);
         if (from < 4) await _toVersion4(db);
+        if (from < 5) await _toVersion5(db);
       },
     ),
   );
@@ -165,5 +167,13 @@ Future<void> _toVersion4(Database db) async {
     )''',
   ]) {
     await db.execute(sql);
+  }
+}
+
+/// Version 5: pinned accounts, and a color and icon for each. All empty until
+/// he chooses; nothing already saved is changed or lost.
+Future<void> _toVersion5(Database db) async {
+  for (final column in ['pin_order', 'color', 'icon']) {
+    await db.execute('ALTER TABLE accounts ADD COLUMN $column INTEGER');
   }
 }

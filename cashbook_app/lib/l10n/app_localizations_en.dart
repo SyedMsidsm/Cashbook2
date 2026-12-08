@@ -1010,6 +1010,21 @@ class AppL10nEn extends AppL10n {
   String get moveGroup => 'Hold and drag to move';
 
   @override
+  String get pinAccount => 'Pin';
+
+  @override
+  String get unpinAccount => 'Unpin';
+
+  @override
+  String get accountColor => 'Color';
+
+  @override
+  String get accountIcon => 'Icon';
+
+  @override
+  String get lookNone => 'None';
+
+  @override
   String get summaryHelp => 'Tap an account to open it.';
 
   @override

@@ -247,7 +247,7 @@ void main() {
     await restoreBackup(db, photos, path);
     expect(await db.query('entries'), entries);
     expect(await db.query('repeats'), repeats);
-    expect((await readBackup(path)).format, 4);
+    expect((await readBackup(path)).format, 5);
   });
 
   // The screens.

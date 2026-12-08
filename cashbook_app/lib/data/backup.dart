@@ -13,7 +13,7 @@ import 'categories.dart';
 /// and the settings stay on the phone (spec §6).
 
 const _appId = 'com.abulhasan.cashbook';
-const _format = 4;
+const _format = 5;
 
 /// Backups made before the bin, transfers and Cash Calculator still restore.
 const _oldestFormat = 1;
@@ -21,7 +21,10 @@ const _oldestFormat = 1;
 /// Each table and the only columns a backup may fill, parents first.
 const _tables = {
   'account_groups': ['id', 'name', 'sort_order'],
-  'accounts': ['id', 'name', 'sort_order', 'created', 'deleted_at', 'group_id'],
+  'accounts': [
+    'id', 'name', 'sort_order', 'created', 'deleted_at', 'group_id', //
+    'pin_order', 'color', 'icon',
+  ],
   'repeats': [
     'id', 'account_id', 'type', 'amount_paise', 'description', 'notes', //
     'every', 'month_day', 'next_at', 'paused', 'created', 'changed',

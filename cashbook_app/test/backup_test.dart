@@ -68,6 +68,8 @@ Future<Phone> fullPhone(Directory root) async {
   final home = await addAccount(phone.db, 'گھر');
   await renameAccount(phone.db, 1, 'Shop cash');
   await addGroup(phone.db, 'ذاتی', [home]);
+  await pinAccount(phone.db, home, pinned: true);
+  await setLook(phone.db, home, color: 3, icon: 4);
   await saveCategory(phone.db, false, 'School fees');
   await saveEntry(
     phone.db,
@@ -265,7 +267,7 @@ void main() {
     );
     await refused(zipOf(root, 'not json'), bad, 'not json');
     await refused(zipOf(root, data({'app': 'other'})), bad, 'other app');
-    await refused(zipOf(root, data({'format': 5})), bad, 'newer format');
+    await refused(zipOf(root, data({'format': 6})), bad, 'newer format');
     await refused(zipOf(root, data({'entries': 5})), bad, 'no entries');
     await refused(zipOf(root, data({'accounts': []})), bad, 'no accounts');
     for (final name in ['../evil.jpg', 'a/b.jpg', r'a\b.jpg', '.hidden', '']) {

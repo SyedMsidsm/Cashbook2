@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../core/account_look.dart';
 import '../../core/app_theme.dart';
 import '../../core/money.dart';
 import '../../core/period.dart';
@@ -46,6 +47,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
   /// The groups he has opened; kept for next time.
   final _open = <int>{};
+  Map<int, Look> _looks = const {};
   bool _making = false;
 
   @override
@@ -61,7 +63,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
     final period = _period;
     final accounts = await accountSummary(widget.db, period.range);
     final groups = await listGroups(widget.db);
+    final looks = await accountLooks(widget.db);
     if (!mounted || period != _period) return;
+    _looks = looks;
     setState(
       () => _read = (period: period, accounts: accounts, groups: groups),
     );
@@ -250,6 +254,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
     t,
     key: Key('summary-${a.id}'),
     name: a.name,
+    look: _looks[a.id],
     income: a.income,
     expense: a.expense,
     onTap: () =>
@@ -263,6 +268,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
     required int income,
     required int expense,
     required VoidCallback? onTap,
+    Look? look,
     bool? open,
     bool filled = false,
   }) {
@@ -301,7 +307,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
             spacing: 4,
             children: [
               Row(
+                spacing: 8,
                 children: [
+                  if (look != null)
+                    AccountDot(color: look.color, icon: look.icon),
                   Expanded(
                     child: UserText(
                       name,

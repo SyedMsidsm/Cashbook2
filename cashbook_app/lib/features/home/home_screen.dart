@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../core/account_look.dart';
 import '../../core/period.dart';
 import '../../core/phone_tools.dart';
 import '../../core/settings.dart';
+import '../../core/text_direction.dart';
 import '../../data/accounts.dart';
 import '../../data/bin.dart';
 import '../../data/entries.dart';
@@ -33,7 +35,14 @@ import 'search_box.dart';
 import 'selection_bar.dart';
 
 /// What the main screen shows, read from the database in one go.
-typedef _Book = ({Account account, Period period, List<Entry> entries});
+typedef _Pinned = ({Account account, Look look});
+typedef _Book = ({
+  Account account,
+  Period period,
+  List<Entry> entries,
+  List<_Pinned> pinned,
+  Look? look,
+});
 
 /// The main screen (spec §3.2): one account, one period.
 class HomeScreen extends StatefulWidget {
@@ -249,9 +258,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         orElse: () => accounts.first,
       );
       final entries = await listEntries(db, account.id, period.range);
+      final looks = await accountLooks(db);
+      final pinned = [
+        for (final a in accounts)
+          if (looks[a.id]?.pin != null) (account: a, look: looks[a.id]!),
+      ]..sort((a, b) => a.look.pin!.compareTo(b.look.pin!));
       if (!mounted || reading != _reading) return;
       setState(
-        () => _book = (account: account, period: period, entries: entries),
+        () => _book = (
+          account: account,
+          period: period,
+          entries: entries,
+          pinned: pinned,
+          look: looks[account.id],
+        ),
       );
     } catch (error, stack) {
       FlutterError.reportError(
@@ -533,6 +553,45 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (mounted) setState(() => _oldSearches = searches);
   }
 
+  /// The pinned accounts, one tap each; the one on screen is marked.
+  Widget _pinnedRow(_Book book) => SizedBox(
+    height: 52,
+    child: ListView(
+      key: const Key('pinned'),
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      children: [
+        for (final p in book.pinned)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: ChoiceChip(
+              key: Key('pin-${p.account.id}'),
+              selected: p.account.id == book.account.id,
+              avatar: p.look.color == null && p.look.icon == null
+                  ? null
+                  : AccountDot(
+                      color: p.look.color,
+                      icon: p.look.icon,
+                      size: 24,
+                    ),
+              label: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 140),
+                child: Text(
+                  p.account.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: directionOf(p.account.name),
+                ),
+              ),
+              onSelected: (_) {
+                if (p.account.id != book.account.id) _switchTo(p.account.id);
+              },
+            ),
+          ),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final t = AppL10n.of(context);
@@ -574,7 +633,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         appBar: selecting != null
             ? selectionAppBar(t, ticked.length, () => _select(null))
             : AppBar(
-                title: _title(t, book.account.name),
+                title: _title(t, book.account.name, book.look),
                 actions: [
                   IconButton(
                     tooltip: t.searchEntries,
@@ -610,6 +669,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ),
         body: Column(
           children: [
+            if (selecting == null && book.pinned.isNotEmpty) _pinnedRow(book),
             Expanded(
               child: CustomScrollView(
                 slivers: [
@@ -701,7 +761,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   /// "Shop cash ▾": tapping it opens the accounts list (spec §3.1).
-  Widget _title(AppL10n t, String name) => Tooltip(
+  Widget _title(AppL10n t, String name, Look? look) => Tooltip(
     message: t.accounts,
     child: InkWell(
       key: const Key('account-switcher'),
@@ -710,7 +770,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         constraints: const BoxConstraints(minHeight: 48),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          spacing: 8,
           children: [
+            AccountDot(color: look?.color, icon: look?.icon),
             // A long name gets smaller rather than being cut off.
             Flexible(
               child: FittedBox(

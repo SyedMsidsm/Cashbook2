@@ -38,7 +38,9 @@ void main() {
     await db.execute('ALTER TABLE entries DROP COLUMN repeat_id');
     // ...and what groups added (version 4).
     await db.execute('DROP TABLE account_groups');
-    await db.execute('ALTER TABLE accounts DROP COLUMN group_id');
+    for (final c in ['group_id', 'pin_order', 'color', 'icon']) {
+      await db.execute('ALTER TABLE accounts DROP COLUMN $c');
+    }
     for (final (id, paise, deleted) in [
       (1, 70500, null),
       (2, 66400, null),
@@ -64,14 +66,22 @@ void main() {
 
     db = await open();
     addTearDown(() => db.close());
-    expect(await db.getVersion(), 4);
+    expect(await db.getVersion(), 5);
     for (final t in tables) {
       final after = await db.query(t);
       expect(
         [
           for (final row in after)
             {...row}..removeWhere(
-              (k, v) => (k == 'repeat_id' || k == 'group_id') && v == null,
+              (k, v) =>
+                  const {
+                    'repeat_id',
+                    'group_id',
+                    'pin_order',
+                    'color',
+                    'icon',
+                  }.contains(k) &&
+                  v == null,
             ),
         ],
         before[t],

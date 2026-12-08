@@ -129,3 +129,38 @@ Future<int?> readLastAccount() async =>
 
 Future<void> saveLastAccount(int id) =>
     const FlutterSecureStorage().write(key: _lastKey, value: '$id');
+
+/// An account's pin (null when not pinned; pinned ones go by this number), and
+/// the color and icon he chose (numbers in `account_look.dart`).
+typedef Look = ({int? pin, int? color, int? icon});
+
+Future<Map<int, Look>> accountLooks(Database db) async => {
+  for (final r in await db.query(
+    'accounts',
+    columns: ['id', 'pin_order', 'color', 'icon'],
+    where: 'deleted_at IS NULL',
+  ))
+    r['id']! as int: (
+      pin: r['pin_order'] as int?,
+      color: r['color'] as int?,
+      icon: r['icon'] as int?,
+    ),
+};
+
+/// Pinned at the end of the pins, or unpinned.
+Future<void> pinAccount(Database db, int id, {required bool pinned}) =>
+    db.rawUpdate(
+      pinned
+          ? 'UPDATE accounts SET pin_order = '
+                '(SELECT COALESCE(MAX(pin_order), -1) + 1 FROM accounts) '
+                'WHERE id = ?'
+          : 'UPDATE accounts SET pin_order = NULL WHERE id = ?',
+      [id],
+    );
+
+Future<void> setLook(Database db, int id, {int? color, int? icon}) => db.update(
+  'accounts',
+  {'color': color, 'icon': icon},
+  where: 'id = ?',
+  whereArgs: [id],
+);

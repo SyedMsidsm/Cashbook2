@@ -351,7 +351,7 @@ void main() {
       path: path,
     );
     addTearDown(updated.close);
-    expect(await updated.getVersion(), 4);
+    expect(await updated.getVersion(), 5);
     expect(await listEntries(updated, 1, null), hasLength(4));
     expect((await listAccounts(updated)).single.balancePaise, -200);
     expect(await descriptionSuggestions(updated, false), ['Groceries', 'Milk']);

@@ -1765,6 +1765,36 @@ abstract class AppL10n {
   /// **'Hold and drag to move'**
   String get moveGroup;
 
+  /// No description provided for @pinAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get pinAccount;
+
+  /// No description provided for @unpinAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get unpinAccount;
+
+  /// No description provided for @accountColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get accountColor;
+
+  /// No description provided for @accountIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get accountIcon;
+
+  /// No description provided for @lookNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get lookNone;
+
   /// No description provided for @summaryHelp.
   ///
   /// In en, this message translates to:

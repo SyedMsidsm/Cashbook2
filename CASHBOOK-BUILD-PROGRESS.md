@@ -464,3 +464,13 @@ The user sent a video (a different cash book app) to show what the brother meant
 - 2026-12-08, version 22 (sent to Syed only): groups stay open or closed between visits to Summary. 299 tests pass. Urdu words for groups confirmed correct by the user (the Urdu setting itself is gone; Urdu shows only if typed).
 
 - Version 23 (Summary groups, new icon) also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026, on the user's yes. Not committed yet.
+
+### 2026-12-08: version 1.0.0+24 — pinned accounts, color and icon (sent to Syed only, for testing)
+- Accounts: a pin icon on each row (no limit); pinned accounts go to the top of the list in the order pinned. The edit button now also picks a color (8) and an icon (8), or None.
+- Main screen: a scrolling row of chips for the pinned accounts under the top bar, one tap switches; hidden when nothing is pinned. Color and icon show on the chips and in the Accounts list.
+- Database version 5 (columns pin_order, color, icon on accounts); backup format 5 carries them, older backups still restore.
+- Tests: 304 pass; analyze shows only the 2 old notices. Not seen on a phone, not sent to the brother, not committed. New Urdu words (پن کریں, پن ہٹائیں, رنگ, نشان, کوئی نہیں) not yet checked.
+
+- Version 25 (sent to Syed only): the color and icon also show on the main top bar and on account cards in Summary. 305 tests pass. Not committed, not sent to the brother.
+
+- Version 25 (pins, color, icon) also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026, on the user's yes. Not committed yet.
