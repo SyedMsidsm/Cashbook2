@@ -472,6 +472,30 @@
   "backupAndRestore": "Backup and Restore",
   "accountSummary": "Account Summary",
   "calendar": "Calendar",
+  "groups": "Groups",
+  "newGroup": "New group",
+  "editGroup": "Edit group",
+  "groupName": "Group name",
+  "groupAccounts": "Accounts in this group",
+  "inGroup": "in {group}",
+  "@inGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteGroupAsk": "Delete the group {name}? Its accounts and entries stay as they are.",
+  "@deleteGroupAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noGroups": "No groups yet. Make one to see some accounts added together.",
+  "grandTotal": "Grand total",
+  "moveGroup": "Hold and drag to move",
   "summaryHelp": "Tap an account to open it.",
   "transfer": "Transfer",
   "transferFrom": "From",

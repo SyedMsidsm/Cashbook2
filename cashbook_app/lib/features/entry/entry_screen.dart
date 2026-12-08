@@ -448,7 +448,8 @@ class _EntryScreenState extends State<EntryScreen> {
                       _descriptionBox(t),
                       // Only when there is a choice. A transfer's halves stay
                       // where they are.
-                      if (_accounts.length > 1 && widget.entry?.transfer == null)
+                      if (_accounts.length > 1 &&
+                          widget.entry?.transfer == null)
                         _accountBox(t),
                       // A saved entry's repeat is changed in Repeat entries.
                       if (widget.entry == null)

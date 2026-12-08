@@ -970,6 +970,41 @@ class AppL10nUr extends AppL10n {
   String get calendar => 'Calendar';
 
   @override
+  String get groups => 'گروپ';
+
+  @override
+  String get newGroup => 'نیا گروپ';
+
+  @override
+  String get editGroup => 'گروپ بدلیں';
+
+  @override
+  String get groupName => 'گروپ کا نام';
+
+  @override
+  String get groupAccounts => 'اس گروپ کے کھاتے';
+
+  @override
+  String inGroup(String group) {
+    return '$group میں';
+  }
+
+  @override
+  String deleteGroupAsk(String name) {
+    return 'کیا گروپ $name مٹا دیں؟ اس کے کھاتے اور اندراجات جوں کے توں رہیں گے۔';
+  }
+
+  @override
+  String get noGroups =>
+      'ابھی کوئی گروپ نہیں۔ کچھ کھاتوں کا جمع حساب دیکھنے کے لیے گروپ بنائیں۔';
+
+  @override
+  String get grandTotal => 'کل میزان';
+
+  @override
+  String get moveGroup => 'دبائے رکھیں اور کھینچ کر ہلائیں';
+
+  @override
   String get summaryHelp => 'Tap an account to open it.';
 
   @override
@@ -1028,9 +1063,6 @@ class AppL10nUr extends AppL10n {
   String noteCount(int value) {
     return 'How many of ₹$value';
   }
-
-  @override
-  String get grandTotal => 'Grand total';
 
   @override
   String get clear => 'Clear';

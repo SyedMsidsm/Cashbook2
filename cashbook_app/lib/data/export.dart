@@ -6,6 +6,7 @@ import '../core/xlsx_writer.dart';
 import '../l10n/app_localizations.dart';
 import 'accounts.dart';
 import 'entries.dart';
+import 'groups.dart';
 
 /// PDF and Excel copies of one account's entries (spec §3.5). Both list the
 /// oldest first, like a cash book, and end with the same three totals.
@@ -112,28 +113,57 @@ Map<String, Object> exportPdfPage(
   };
 }
 
-/// Account Summary as a PDF (spec §3.7): one line per account, and no grand
-/// total.
+/// Account Summary as a PDF (spec §3.7): one line per account. With groups, a
+/// line for each group comes before its accounts, and the Grand total ends it.
 Map<String, Object> summaryPdfPage(
   AppL10n t,
   (DateTime, DateTime)? range,
   List<Summary> accounts, {
   required bool rtl,
-}) => {
-  'rtl': rtl,
-  'title': t.accountSummary,
-  'subtitle': rangeText(t, range),
-  'widths': [259, 90, 90, 100],
-  'amountsFrom': 1,
-  'header': [t.accounts, t.totalIncome, t.totalExpense, t.balance],
-  'rows': [
-    for (final a in accounts)
-      [
-        a.name,
-        formatRupees(a.income),
-        formatRupees(a.expense),
-        formatRupees(a.income - a.expense),
+  List<Group> groups = const [],
+}) {
+  List<String> line(String name, int income, int expense) => [
+    name,
+    formatRupees(income),
+    formatRupees(expense),
+    formatRupees(income - expense),
+  ];
+  final byId = {for (final a in accounts) a.id: a};
+  final grouped = {for (final g in groups) ...g.accountIds};
+  int sum(Iterable<Summary> of, int Function(Summary) pick) =>
+      of.fold(0, (total, a) => total + pick(a));
+  final income = sum(accounts, (a) => a.income);
+  final expense = sum(accounts, (a) => a.expense);
+  return {
+    'rtl': rtl,
+    'title': t.accountSummary,
+    'subtitle': rangeText(t, range),
+    'widths': [259, 90, 90, 100],
+    'amountsFrom': 1,
+    'header': [t.accounts, t.totalIncome, t.totalExpense, t.balance],
+    'rows': [
+      for (final g in groups) ...[
+        () {
+          final mine = [for (final id in g.accountIds) ?byId[id]];
+          return line(
+            g.name,
+            sum(mine, (a) => a.income),
+            sum(mine, (a) => a.expense),
+          );
+        }(),
+        for (final id in g.accountIds)
+          if (byId[id] case final a?) line('   ${a.name}', a.income, a.expense),
       ],
-  ],
-  'totals': <List<String>>[],
-};
+      for (final a in accounts)
+        if (!grouped.contains(a.id)) line(a.name, a.income, a.expense),
+    ],
+    'totals': groups.isEmpty
+        ? <List<String>>[]
+        : [
+            [t.grandTotal, ''],
+            [t.totalIncome, formatRupees(income)],
+            [t.totalExpense, formatRupees(expense)],
+            [t.balance, formatRupees(income - expense)],
+          ],
+  };
+}

@@ -25,7 +25,7 @@ void main() {
       ],
   };
 
-  test('version 2 data comes through to version 3, every row', () async {
+  test('version 2 data comes through to version 4, every row', () async {
     final folder = Directory.systemTemp.createTempSync('upgrade');
     addTearDown(() => folder.deleteSync(recursive: true));
     final path = '${folder.path}/cashbook.db';
@@ -36,6 +36,9 @@ void main() {
     var db = await open();
     await db.execute('DROP TABLE repeats');
     await db.execute('ALTER TABLE entries DROP COLUMN repeat_id');
+    // ...and what groups added (version 4).
+    await db.execute('DROP TABLE account_groups');
+    await db.execute('ALTER TABLE accounts DROP COLUMN group_id');
     for (final (id, paise, deleted) in [
       (1, 70500, null),
       (2, 66400, null),
@@ -61,13 +64,15 @@ void main() {
 
     db = await open();
     addTearDown(() => db.close());
-    expect(await db.getVersion(), 3);
+    expect(await db.getVersion(), 4);
     for (final t in tables) {
       final after = await db.query(t);
       expect(
         [
           for (final row in after)
-            {...row}..removeWhere((k, v) => k == 'repeat_id' && v == null),
+            {...row}..removeWhere(
+              (k, v) => (k == 'repeat_id' || k == 'group_id') && v == null,
+            ),
         ],
         before[t],
         reason: t,

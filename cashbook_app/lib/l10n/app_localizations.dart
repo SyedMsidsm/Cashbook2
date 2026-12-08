@@ -1705,6 +1705,66 @@ abstract class AppL10n {
   /// **'Calendar'**
   String get calendar;
 
+  /// No description provided for @groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get groups;
+
+  /// No description provided for @newGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get newGroup;
+
+  /// No description provided for @editGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit group'**
+  String get editGroup;
+
+  /// No description provided for @groupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get groupName;
+
+  /// No description provided for @groupAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts in this group'**
+  String get groupAccounts;
+
+  /// No description provided for @inGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'in {group}'**
+  String inGroup(String group);
+
+  /// No description provided for @deleteGroupAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the group {name}? Its accounts and entries stay as they are.'**
+  String deleteGroupAsk(String name);
+
+  /// No description provided for @noGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet. Make one to see some accounts added together.'**
+  String get noGroups;
+
+  /// No description provided for @grandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Grand total'**
+  String get grandTotal;
+
+  /// No description provided for @moveGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold and drag to move'**
+  String get moveGroup;
+
   /// No description provided for @summaryHelp.
   ///
   /// In en, this message translates to:
@@ -1800,12 +1860,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'How many of ₹{value}'**
   String noteCount(int value);
-
-  /// No description provided for @grandTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Grand total'**
-  String get grandTotal;
 
   /// No description provided for @clear.
   ///

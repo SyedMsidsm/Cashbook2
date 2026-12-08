@@ -69,17 +69,19 @@ Future<Database> openCashDb({DatabaseFactory? factory, String? path}) async {
   return f.openDatabase(
     path ?? '${await f.getDatabasesPath()}/cashbook.db',
     options: OpenDatabaseOptions(
-      version: 3,
+      version: 4,
       // Without this, deleting an account would leave its entries behind.
       onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: (db, version) async {
         await _create(db, version);
         await _toVersion2(db);
         await _toVersion3(db);
+        await _toVersion4(db);
       },
       onUpgrade: (db, from, to) async {
         if (from < 2) await _toVersion2(db);
         if (from < 3) await _toVersion3(db);
+        if (from < 4) await _toVersion4(db);
       },
     ),
   );
@@ -145,6 +147,21 @@ Future<void> _toVersion3(Database db) async {
       paused INTEGER NOT NULL DEFAULT 0,
       created INTEGER NOT NULL,
       changed INTEGER NOT NULL
+    )''',
+  ]) {
+    await db.execute(sql);
+  }
+}
+
+/// Version 4: groups of accounts for Account Summary. Nothing already saved is
+/// changed or lost; an account with no group simply has none.
+Future<void> _toVersion4(Database db) async {
+  for (final sql in [
+    'ALTER TABLE accounts ADD COLUMN group_id INTEGER',
+    '''CREATE TABLE account_groups (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      sort_order INTEGER NOT NULL
     )''',
   ]) {
     await db.execute(sql);

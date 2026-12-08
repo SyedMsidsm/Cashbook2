@@ -8,6 +8,7 @@ import 'package:cashbook_app/data/backup.dart';
 import 'package:cashbook_app/data/categories.dart';
 import 'package:cashbook_app/data/database.dart';
 import 'package:cashbook_app/data/entries.dart';
+import 'package:cashbook_app/data/groups.dart';
 import 'package:cashbook_app/features/home/home_screen.dart';
 import 'package:cashbook_app/l10n/app_localizations.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -18,6 +19,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'sample_entries.dart';
 
 const tables = [
+  'account_groups',
   'accounts',
   'entries',
   'entry_items',
@@ -65,6 +67,7 @@ Future<Phone> fullPhone(Directory root) async {
   await addSampleEntries(phone.db);
   final home = await addAccount(phone.db, 'گھر');
   await renameAccount(phone.db, 1, 'Shop cash');
+  await addGroup(phone.db, 'ذاتی', [home]);
   await saveCategory(phone.db, false, 'School fees');
   await saveEntry(
     phone.db,
@@ -262,7 +265,7 @@ void main() {
     );
     await refused(zipOf(root, 'not json'), bad, 'not json');
     await refused(zipOf(root, data({'app': 'other'})), bad, 'other app');
-    await refused(zipOf(root, data({'format': 4})), bad, 'newer format');
+    await refused(zipOf(root, data({'format': 5})), bad, 'newer format');
     await refused(zipOf(root, data({'entries': 5})), bad, 'no entries');
     await refused(zipOf(root, data({'accounts': []})), bad, 'no accounts');
     for (final name in ['../evil.jpg', 'a/b.jpg', r'a\b.jpg', '.hidden', '']) {

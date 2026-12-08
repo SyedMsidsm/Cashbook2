@@ -454,3 +454,13 @@ The brother asked for two things. **Notes:** while typing a note, notes written 
 ### Account list like the video (version 20, 8 Dec 2026)
 The user sent a video (a different cash book app) to show what the brother meant: an **Accounts** box under Description / Category; tapping it opens a list with a search box and Cancel. Done the same (`account_picker.dart`), replacing the drop-down. It also shows when **changing** an old entry (moves it to the other account; leaving after only that counts as a change); a transfer's halves have no box. 292 tests pass. **Sent to syedmusidsm@gmail.com only**, 8 Dec 2026; not seen on a phone.
 **Version 20 also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026**, on the user's yes.
+
+### 2026-12-08: version 1.0.0+21 — Summary groups (sent to Syed only, for testing)
+- Account Summary: the folder icon opens Groups (make, edit, delete, drag to reorder; an account is in one group only). Each group shows its own income, expense and balance and opens to its accounts; the Grand total shows once there is a group. The PDF follows the same layout.
+- Database version 4 (new table `account_groups`, new column `accounts.group_id`); backups are format 4 and carry the groups, older backups still restore.
+- Tests: 298 pass; analyze shows only the 2 old deprecation notices.
+- Not done: groups are not kept open between visits to Summary. Urdu words need the owner's check. Not seen on a phone yet. Not sent to the brother, not committed.
+
+- 2026-12-08, version 22 (sent to Syed only): groups stay open or closed between visits to Summary. 299 tests pass. Urdu words for groups confirmed correct by the user (the Urdu setting itself is gone; Urdu shows only if typed).
+
+- Version 23 (Summary groups, new icon) also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026, on the user's yes. Not committed yet.

@@ -13,14 +13,15 @@ import 'categories.dart';
 /// and the settings stay on the phone (spec §6).
 
 const _appId = 'com.abulhasan.cashbook';
-const _format = 3;
+const _format = 4;
 
 /// Backups made before the bin, transfers and Cash Calculator still restore.
 const _oldestFormat = 1;
 
 /// Each table and the only columns a backup may fill, parents first.
 const _tables = {
-  'accounts': ['id', 'name', 'sort_order', 'created', 'deleted_at'],
+  'account_groups': ['id', 'name', 'sort_order'],
+  'accounts': ['id', 'name', 'sort_order', 'created', 'deleted_at', 'group_id'],
   'repeats': [
     'id', 'account_id', 'type', 'amount_paise', 'description', 'notes', //
     'every', 'month_day', 'next_at', 'paused', 'created', 'changed',
@@ -130,10 +131,11 @@ Backup _read(Archive zip) {
   }
   final tables = <String, List<Map<String, Object?>>>{};
   for (final MapEntry(key: table, value: columns) in _tables.entries) {
-    // Old backups have no Cash Calculator (1) or repeat entries (1 and 2).
+    // Old backups have no Cash Calculator (1) or repeat entries (1 and 2) or groups (1 to 3).
     final missing =
         (format == 1 && table == 'cash_count') ||
-        (format < 3 && table == 'repeats');
+        (format < 3 && table == 'repeats') ||
+        (format < 4 && table == 'account_groups');
     final rows = missing ? const [] : json[table];
     if (rows is! List) throw FormatException('no $table');
     tables[table] = [
