@@ -478,3 +478,4 @@ The user sent a video (a different cash book app) to show what the brother meant
 ### 2026-12-13: version 1.0.0+26 — day row follows the scroll, "Open the cash book on" (sent to Syed only)
 - The day title of the day being read stays under the column headings; Settings chooses the opening period (Monthly by default).
 - 309 tests pass. Not seen on a phone, not sent to the brother, not committed. New Urdu words need checking.
+- Version 26 also sent to the brother, 13 Dec 2026; committed and pushed as 9089250.
