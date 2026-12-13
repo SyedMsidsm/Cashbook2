@@ -1025,6 +1025,9 @@ class AppL10nEn extends AppL10n {
   String get lookNone => 'None';
 
   @override
+  String get openOn => 'Open the cash book on';
+
+  @override
   String get summaryHelp => 'Tap an account to open it.';
 
   @override

@@ -76,8 +76,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   late final AppSettings _settings = widget.settings ?? AppSettings();
 
-  /// It opens on Monthly.
-  late Period _period = Period(PeriodKind.month, widget.now());
+  /// It opens on the period chosen in Settings (Monthly unless changed).
+  late Period _period = Period(_settings.openOn, widget.now());
+  bool _opened = false;
 
   /// Null while the search box is closed.
   TextEditingController? _search;
@@ -237,8 +238,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// entries in the period.
   Future<void> _load() async {
     final reading = ++_reading;
-    final period = _period;
     try {
+      if (!_opened) {
+        await _settings.ready;
+        if (!_opened) {
+          _opened = true;
+          _period = Period(_settings.openOn, widget.now());
+        }
+      }
+      final period = _period;
       final db = await widget.db;
       // What has fallen due is added before the figures are read.
       final added = await runRepeats(db, widget.now());

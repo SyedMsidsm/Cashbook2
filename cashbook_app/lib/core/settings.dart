@@ -1,6 +1,8 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'period.dart';
+
 /// The most the phone's own text size may enlarge the app.
 const mostPhoneText = 1.1;
 
@@ -45,6 +47,15 @@ class AppSettings extends ChangeNotifier {
   /// Whether the logo animation is skipped when the app opens.
   bool skipIntro = false;
 
+  /// The period the cash book opens on.
+  PeriodKind openOn = PeriodKind.month;
+
+  Future<void>? _loading;
+
+  /// Done once the saved choices are read (at once if none are being read).
+  Future<void> get ready =>
+      _loading?.then((_) {}, onError: (_) {}) ?? Future.value();
+
   /// Which notifications are on, and the time of day (in minutes after
   /// midnight) of the two that have a time: the daily reminder and the cash count.
   Set<String> notices = {...noticesAtStart};
@@ -54,7 +65,9 @@ class AppSettings extends ChangeNotifier {
   static const _store = FlutterSecureStorage();
 
   /// What cannot be read keeps its starting value.
-  Future<void> load() async {
+  Future<void> load() => _loading = _read();
+
+  Future<void> _read() async {
     final saved = await _store.readAll();
     theme = ThemeMode.values.asNameMap()[saved['theme']] ?? theme;
     textSize = TextSize.values.asNameMap()[saved['text_size']] ?? textSize;
@@ -63,6 +76,7 @@ class AppSettings extends ChangeNotifier {
     voice = VoiceLanguage.values.asNameMap()[saved['voice']] ?? voice;
     widgetAmounts = saved['widget_amounts'] == 'show';
     skipIntro = saved['skip_intro'] == 'skip';
+    openOn = PeriodKind.values.asNameMap()[saved['open_on']] ?? openOn;
     final on = saved['notices'];
     if (on != null) notices = {...on.split(',').where(noticeKinds.contains)};
     final r = int.tryParse(saved['reminder_minutes'] ?? '');
@@ -100,6 +114,12 @@ class AppSettings extends ChangeNotifier {
     skipIntro = skip;
     notifyListeners();
     return _store.write(key: 'skip_intro', value: skip ? 'skip' : 'play');
+  }
+
+  Future<void> setOpenOn(PeriodKind value) {
+    openOn = value;
+    notifyListeners();
+    return _store.write(key: 'open_on', value: value.name);
   }
 
   Future<void> setNotice(String kind, bool on) {

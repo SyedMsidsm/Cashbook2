@@ -474,3 +474,7 @@ The user sent a video (a different cash book app) to show what the brother meant
 - Version 25 (sent to Syed only): the color and icon also show on the main top bar and on account cards in Summary. 305 tests pass. Not committed, not sent to the brother.
 
 - Version 25 (pins, color, icon) also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026, on the user's yes. Not committed yet.
+
+### 2026-12-13: version 1.0.0+26 — day row follows the scroll, "Open the cash book on" (sent to Syed only)
+- The day title of the day being read stays under the column headings; Settings chooses the opening period (Monthly by default).
+- 309 tests pass. Not seen on a phone, not sent to the brother, not committed. New Urdu words need checking.

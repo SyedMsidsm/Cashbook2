@@ -1795,6 +1795,12 @@ abstract class AppL10n {
   /// **'None'**
   String get lookNone;
 
+  /// No description provided for @openOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the cash book on'**
+  String get openOn;
+
   /// No description provided for @summaryHelp.
   ///
   /// In en, this message translates to:

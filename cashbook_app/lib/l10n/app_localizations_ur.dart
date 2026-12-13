@@ -1020,6 +1020,9 @@ class AppL10nUr extends AppL10n {
   String get lookNone => 'کوئی نہیں';
 
   @override
+  String get openOn => 'کیش بک کس منظر پر کھلے';
+
+  @override
   String get summaryHelp => 'Tap an account to open it.';
 
   @override

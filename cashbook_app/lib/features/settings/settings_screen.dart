@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/period.dart';
 import '../../core/settings.dart';
 import '../../core/widget_link.dart';
 import 'widgets_screen.dart';
@@ -43,6 +44,19 @@ class SettingsScreen extends StatelessWidget {
                   },
                   settings.theme,
                   settings.setTheme,
+                ),
+                _choices(
+                  t.openOn,
+                  {
+                    PeriodKind.all: t.periodAll,
+                    PeriodKind.day: t.periodDaily,
+                    PeriodKind.week: t.periodWeekly,
+                    PeriodKind.month: t.periodMonthly,
+                    PeriodKind.year: t.periodYearly,
+                  },
+                  settings.openOn,
+                  settings.setOpenOn,
+                  id: 'open-',
                 ),
                 _choices(
                   t.textSize,

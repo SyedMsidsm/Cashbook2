@@ -501,6 +501,7 @@
   "accountColor": "Color",
   "accountIcon": "Icon",
   "lookNone": "None",
+  "openOn": "Open the cash book on",
   "summaryHelp": "Tap an account to open it.",
   "transfer": "Transfer",
   "transferFrom": "From",

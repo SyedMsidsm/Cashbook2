@@ -94,24 +94,36 @@ class EntrySliver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A DateTime is a day's title, anything else an entry.
-    final rows = <Object>[];
-    DateTime? day;
+    final days = <DateTime, List<Entry>>{};
     for (final e in entries) {
-      final of = DateUtils.dateOnly(e.at);
-      if (of != day) rows.add(day = of);
-      rows.add(e);
+      (days[DateUtils.dateOnly(e.at)] ??= []).add(e);
     }
-    return SliverList.builder(
-      itemCount: rows.length,
-      itemBuilder: (context, i) => switch (rows[i]) {
-        final DateTime d => _dayRow(context, d),
-        final row => _entryRow(context, row as Entry),
-      },
+    // Each day is its own group, so its title stays at the top until the next
+    // day's title pushes it away.
+    return SliverMainAxisGroup(
+      slivers: [
+        for (final MapEntry(key: day, value: of) in days.entries)
+          SliverMainAxisGroup(
+            slivers: [
+              // With little room (huge text, keyboard up) it scrolls as usual:
+              // two pinned rows would not fit.
+              SliverLayoutBuilder(
+                builder: (context, room) => room.viewportMainAxisExtent < 360
+                    ? SliverToBoxAdapter(child: _dayRow(context, day))
+                    : PinnedHeaderSliver(child: _dayRow(context, day)),
+              ),
+              SliverList.builder(
+                itemCount: of.length,
+                itemBuilder: (context, i) => _entryRow(context, of[i]),
+              ),
+            ],
+          ),
+      ],
     );
   }
 
   Widget _dayRow(BuildContext context, DateTime day) => Container(
+    key: Key('day-${day.year}-${day.month}-${day.day}'),
     color: Theme.of(context).brightness == Brightness.dark
         ? Theme.of(context).colorScheme.surfaceContainerHighest
         : CbColors.dayRow,
