@@ -136,3 +136,24 @@ class PeriodBar extends StatelessWidget {
     );
   }
 }
+
+/// A header that leaves as the list scrolls down and returns on the first
+/// scroll up. With little room (huge text, keyboard up) it just scrolls.
+class FloatingWhenRoom extends StatelessWidget {
+  const FloatingWhenRoom({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    // Its own background: the list passes underneath when it comes back.
+    final solid = ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: child,
+    );
+    return SliverLayoutBuilder(
+      builder: (context, room) => room.viewportMainAxisExtent < 360
+          ? SliverToBoxAdapter(child: solid)
+          : SliverFloatingHeader(child: solid),
+    );
+  }
+}

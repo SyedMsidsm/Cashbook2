@@ -691,17 +691,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         onForget: _forget,
                       ),
                     ),
-                  SliverToBoxAdapter(
-                    child: PeriodChips(
-                      kind: book.period.kind,
-                      onChosen: (k) => _show(Period(k, _period.at)),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: PeriodBar(
-                      period: book.period,
-                      today: widget.now(),
-                      onStep: (by) => _show(_period.step(by)),
+                  // The period buttons and the date bar: they scroll away,
+                  // and come back as soon as he scrolls up a little.
+                  FloatingWhenRoom(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        PeriodChips(
+                          kind: book.period.kind,
+                          onChosen: (k) => _show(Period(k, _period.at)),
+                        ),
+                        PeriodBar(
+                          period: book.period,
+                          today: widget.now(),
+                          onStep: (by) => _show(_period.step(by)),
+                        ),
+                      ],
                     ),
                   ),
                   // The header sticks only as long as its own list.

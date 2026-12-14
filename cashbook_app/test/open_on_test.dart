@@ -90,6 +90,42 @@ void main() {
     expect(day(30).hitTestable(), findsNothing);
   });
 
+  testWidgets('the date bar leaves on scroll down, returns on a little up', (
+    tester,
+  ) async {
+    await open(tester);
+    final list = find.byType(CustomScrollView);
+    final chips = find.byType(PeriodChips).hitTestable();
+    final top = tester.getTopLeft(list).dy;
+    await tester.drag(list, const Offset(0, -900));
+    await tester.pumpAndSettle();
+    expect(chips, findsNothing);
+    expect(tester.getTopLeft(find.byType(ColumnHeader)).dy, top);
+    await tester.drag(list, const Offset(0, 120));
+    await tester.pumpAndSettle();
+    expect(chips, findsOneWidget);
+    expect(find.byType(PeriodBar).hitTestable(), findsOneWidget);
+    // the column names sit under the date bar, not behind it
+    expect(
+      tester.getTopLeft(find.byType(ColumnHeader)).dy,
+      moreOrLessEquals(
+        tester.getBottomLeft(find.byType(PeriodBar)).dy,
+        epsilon: 1,
+      ),
+    );
+    // and the day he is in is still in sight under them
+    final head = tester.getBottomLeft(find.byType(ColumnHeader)).dy;
+    final days = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('day-'),
+    );
+    expect([
+      for (final e in days.evaluate())
+        (e.renderObject! as RenderBox).localToGlobal(Offset.zero).dy,
+    ], contains(moreOrLessEquals(head, epsilon: 1)));
+  });
+
   testWidgets('Monthly unless he chose another', (tester) async {
     await open(tester);
     expect(shown(tester), PeriodKind.month);

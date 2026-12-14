@@ -479,3 +479,7 @@ The user sent a video (a different cash book app) to show what the brother meant
 - The day title of the day being read stays under the column headings; Settings chooses the opening period (Monthly by default).
 - 309 tests pass. Not seen on a phone, not sent to the brother, not committed. New Urdu words need checking.
 - Version 26 also sent to the brother, 13 Dec 2026; committed and pushed as 9089250.
+
+### 2026-12-14: version 1.0.0+27 — date bar comes back on a small scroll up
+- The period buttons and date bar move away while scrolling down and return on scroll up. 310 tests pass. Not committed, not sent to the brother.
+- 2026-12-14: 1.0.0+27 sent to the brother (aebhb2012@gmail.com) on the user's yes. Committed and pushed the same day.
