@@ -90,7 +90,7 @@ void main() {
     expect(day(30).hitTestable(), findsNothing);
   });
 
-  testWidgets('the date bar leaves on scroll down, returns on a little up', (
+  testWidgets('the date bar stays; the period buttons leave and return', (
     tester,
   ) async {
     await open(tester);
@@ -100,7 +100,13 @@ void main() {
     await tester.drag(list, const Offset(0, -900));
     await tester.pumpAndSettle();
     expect(chips, findsNothing);
-    expect(tester.getTopLeft(find.byType(ColumnHeader)).dy, top);
+    final bar = find.byType(PeriodBar);
+    expect(bar.hitTestable(), findsOneWidget);
+    expect(tester.getTopLeft(bar).dy, moreOrLessEquals(top, epsilon: 1));
+    expect(
+      tester.getTopLeft(find.byType(ColumnHeader)).dy,
+      moreOrLessEquals(tester.getBottomLeft(bar).dy, epsilon: 1),
+    );
     await tester.drag(list, const Offset(0, 120));
     await tester.pumpAndSettle();
     expect(chips, findsOneWidget);

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cashbook_app/features/home/period_widgets.dart';
 import 'package:cashbook_app/app.dart';
 import 'package:cashbook_app/core/app_theme.dart';
 import 'package:cashbook_app/core/money.dart';
@@ -702,7 +703,7 @@ void main() {
     expect(find.byKey(const Key('period-month')), findsNothing);
     expect(
       tester.getTopLeft(find.text('Date')).dy,
-      lessThan(tester.getTopLeft(find.byType(CustomScrollView)).dy + 20),
+      lessThan(tester.getBottomLeft(find.byType(PeriodBar)).dy + 20),
     );
     // The totals never move away.
     expectTotals(tester, 0, 4000);

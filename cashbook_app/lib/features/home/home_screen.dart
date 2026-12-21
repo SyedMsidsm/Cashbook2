@@ -691,22 +691,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         onForget: _forget,
                       ),
                     ),
-                  // The period buttons and the date bar: they scroll away,
-                  // and come back as soon as he scrolls up a little.
+                  // The period buttons scroll away, and come back as soon as
+                  // he scrolls up a little. The date bar stays at the top.
                   FloatingWhenRoom(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        PeriodChips(
-                          kind: book.period.kind,
-                          onChosen: (k) => _show(Period(k, _period.at)),
-                        ),
-                        PeriodBar(
-                          period: book.period,
-                          today: widget.now(),
-                          onStep: (by) => _show(_period.step(by)),
-                        ),
-                      ],
+                    child: PeriodChips(
+                      kind: book.period.kind,
+                      onChosen: (k) => _show(Period(k, _period.at)),
+                    ),
+                  ),
+                  PinnedWhenRoom(
+                    child: PeriodBar(
+                      period: book.period,
+                      today: widget.now(),
+                      onStep: (by) => _show(_period.step(by)),
                     ),
                   ),
                   // The header sticks only as long as its own list.

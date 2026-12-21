@@ -48,7 +48,7 @@ Main screen (one account)  ──tap Income / Expense / an entry──▶  Entry
   - Daily shows "Today" for today.
   - A week runs **Saturday to Friday**.
   - "All" has no arrows.
-- **Column header:** Date · Income (green) · Expense (red). It stays at the top while the list scrolls. The period buttons and the date bar scroll away with the list and come back on the first small scroll up (14 Dec 2026).
+- **Column header:** Date · Income (green) · Expense (red). It stays at the top while the list scrolls. The date bar stays at the top too (21 Dec 2026). The period buttons above it scroll away with the list and come back on the first small scroll up.
 - **Day rows** (grey), for example "Sat, 21 Nov 2026", newest first.
 - **Entry rows** (white cards), newest first:
   - details ("Description - Notes") with the time under it;

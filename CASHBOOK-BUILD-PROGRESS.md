@@ -463,7 +463,7 @@ The user sent a video (a different cash book app) to show what the brother meant
 
 - 2026-12-08, version 22 (sent to Syed only): groups stay open or closed between visits to Summary. 299 tests pass. Urdu words for groups confirmed correct by the user (the Urdu setting itself is gone; Urdu shows only if typed).
 
-- Version 23 (Summary groups, new icon) also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026, on the user's yes. Not committed yet.
+- Version 23 (Summary groups, new icon) also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026, on the user's yes. Committed and pushed the same day.
 
 ### 2026-12-08: version 1.0.0+24 — pinned accounts, color and icon (sent to Syed only, for testing)
 - Accounts: a pin icon on each row (no limit); pinned accounts go to the top of the list in the order pinned. The edit button now also picks a color (8) and an icon (8), or None.
@@ -473,7 +473,7 @@ The user sent a video (a different cash book app) to show what the brother meant
 
 - Version 25 (sent to Syed only): the color and icon also show on the main top bar and on account cards in Summary. 305 tests pass. Not committed, not sent to the brother.
 
-- Version 25 (pins, color, icon) also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026, on the user's yes. Not committed yet.
+- Version 25 (pins, color, icon) also sent to the brother (aebhb2012@gmail.com), 8 Dec 2026, on the user's yes. Committed and pushed the same day.
 
 ### 2026-12-13: version 1.0.0+26 — day row follows the scroll, "Open the cash book on" (sent to Syed only)
 - The day title of the day being read stays under the column headings; Settings chooses the opening period (Monthly by default).
@@ -483,3 +483,7 @@ The user sent a video (a different cash book app) to show what the brother meant
 ### 2026-12-14: version 1.0.0+27 — date bar comes back on a small scroll up
 - The period buttons and date bar move away while scrolling down and return on scroll up. 310 tests pass. Not committed, not sent to the brother.
 - 2026-12-14: 1.0.0+27 sent to the brother (aebhb2012@gmail.com) on the user's yes. Committed and pushed the same day.
+
+### 2026-12-21: version 1.0.0+28 — the date bar stays at the top
+- The period buttons still scroll away and return on scroll up. 310 tests pass. Started on an emulator with no crash; not tried on a real phone.
+- Sent to the brother (aebhb2012@gmail.com) on the user's request. Committed and pushed the same day.

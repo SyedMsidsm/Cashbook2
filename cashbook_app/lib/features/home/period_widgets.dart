@@ -157,3 +157,16 @@ class FloatingWhenRoom extends StatelessWidget {
     );
   }
 }
+
+/// Stays at the top while the list scrolls. With little room it just scrolls.
+class PinnedWhenRoom extends StatelessWidget {
+  const PinnedWhenRoom({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SliverLayoutBuilder(
+    builder: (context, room) => room.viewportMainAxisExtent < 360
+        ? SliverToBoxAdapter(child: child)
+        : PinnedHeaderSliver(child: child),
+  );
+}
